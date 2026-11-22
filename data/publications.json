@@ -16,7 +16,8 @@
         "link": "https://github.com/SunHao-0/Vero"
       }
     ],
-    "category": "theorem-proving"
+    "category": "theorem-proving",
+    "selected": true
   },
   {
     "title": "Goedel-Code-Prover: Hierarchical Proof Search for Open State-of-the-Art Code Verification",
@@ -35,7 +36,8 @@
         "link": "https://github.com/goedelcodeprover/Goedel-Code-Prover"
       }
     ],
-    "category": "theorem-proving"
+    "category": "theorem-proving",
+    "selected": true
   },
   {
     "title": "P³: Joint Program-and-Proof Planning for Verified Code Generation",
@@ -50,7 +52,8 @@
         "link": "https://arxiv.org/abs/2608.09277"
       }
     ],
-    "category": "theorem-proving"
+    "category": "theorem-proving",
+    "selected": true
   },
   {
     "title": "Planning to Hammer: Difficulty-Aware Decomposition for Automating Rocq Proofs",
@@ -175,7 +178,8 @@
         "link": "https://github.com/SoaringE/seL4-proof-search"
       }
     ],
-    "category": "theorem-proving"
+    "category": "theorem-proving",
+    "selected": true
   },
   {
     "title": "Reviving DSP for Advanced Theorem Proving in the Era of Reasoning Models",
@@ -232,7 +236,8 @@
         "link": "https://github.com/Lizn-zn/NeqLIPS"
       }
     ],
-    "category": "theorem-proving"
+    "category": "theorem-proving",
+    "selected": true
   },
   {
     "title": "Decoupling Training-Free Guided Diffusion by ADMM",
@@ -289,7 +294,8 @@
         "link": "https://github.com/Miracle-Messi/Isa-AutoFormal"
       }
     ],
-    "category": "theorem-proving"
+    "category": "theorem-proving",
+    "selected": true
   },
   {
     "title": "Neuro-Symbolic Data Generation for Math Reasoning",
@@ -304,7 +310,8 @@
         "link": "https://arxiv.org/abs/2412.04857"
       }
     ],
-    "category": "neuro-symbolic"
+    "category": "neuro-symbolic",
+    "selected": true
   },
   {
     "title": "A Survey on Deep Learning for Theorem Proving",
@@ -361,7 +368,8 @@
         "link": "https://github.com/SoftWiser-group/NeSy-without-Shortcuts"
       }
     ],
-    "category": "neuro-symbolic"
+    "category": "neuro-symbolic",
+    "selected": true
   },
   {
     "title": "Softened Symbol Grounding for Neuro-symbolic Systems",
@@ -437,7 +445,8 @@
         "link": "https://github.com/Lizn-zn/Op-QA"
       }
     ],
-    "category": "trustworthy-ml"
+    "category": "trustworthy-ml",
+    "selected": true
   },
   {
     "title": "Boosting Operational DNN Testing Efficiency Through Conditioning",

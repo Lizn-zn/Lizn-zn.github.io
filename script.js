@@ -5,7 +5,7 @@ const CATEGORY_NAMES = {
   'trustworthy-ml': 'Trustworthy & uncertainty-aware ML'
 };
 const publicationState = {
-  papers: [], category: 'all', query: '', mode: 'topic'
+  papers: [], category: 'all', query: '', mode: 'topic', showAll: false
 };
 
 function externalLinks(root = document) {
@@ -66,6 +66,14 @@ function setupNavigation() {
   document.addEventListener('click', event => {
     if (!event.target.closest('.site-header')) closeMenu();
   });
+  // On narrow screens the profile header already shows the name; reveal the nav wordmark only after it scrolls away.
+  const header = document.querySelector('.homepage .site-header');
+  const profile = document.querySelector('.profile-identity h1');
+  if (header && profile && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      header.classList.toggle('show-wordmark', !entry.isIntersecting);
+    }).observe(profile);
+  }
   const wideScreen = window.matchMedia('(min-width: 681px)');
   wideScreen.addEventListener('change', closeMenu);
   const links = Array.from(menu.querySelectorAll('a[href^="#"]'));
@@ -237,10 +245,13 @@ function renderPublications() {
     return (category === 'all' || paper.category === category) && (!normalizedQuery || text.includes(normalizedQuery));
   }).sort((a, b) => (Number(b.year) || 9999) - (Number(a.year) || 9999));
   const isFiltered = category !== 'all' || Boolean(normalizedQuery);
-  const shown = filtered;
+  // The homepage shows selected papers until the visitor searches, filters, or expands the list.
+  const canCollapse = document.body.classList.contains('homepage') && !isFiltered && papers.some(paper => paper.selected);
+  const selectedOnly = canCollapse && !publicationState.showAll;
+  const shown = selectedOnly ? filtered.filter(paper => paper.selected) : filtered;
   list.replaceChildren();
   const count = document.querySelector('.pub-result-count');
-  count.textContent = isFiltered ? `${filtered.length} matching publication${filtered.length === 1 ? '' : 's'}` : `${papers.length} publications`;
+  count.textContent = isFiltered ? `${filtered.length} matching publication${filtered.length === 1 ? '' : 's'}` : selectedOnly ? `Selected publications · ${shown.length} of ${papers.length}` : `${papers.length} publications`;
   if (!shown.length) {
     const empty = document.createElement('p');
     empty.className = 'empty-state';
@@ -277,6 +288,18 @@ function renderPublications() {
     group.append(heading, ul);
     list.append(group);
   });
+  if (canCollapse) {
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'pub-show-all';
+    toggle.textContent = selectedOnly ? `Show all ${papers.length} publications ↓` : 'Show selected only ↑';
+    toggle.addEventListener('click', () => {
+      publicationState.showAll = selectedOnly;
+      renderPublications();
+      if (!publicationState.showAll) document.getElementById('publications').scrollIntoView();
+    });
+    list.append(toggle);
+  }
   externalLinks(list);
 }
 

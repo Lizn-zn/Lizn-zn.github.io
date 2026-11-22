@@ -40,9 +40,9 @@ img { display: block; max-width: 100%; height: auto; }
 .profile-affiliation { font-size: 14px; font-weight: 600; margin-top: 1px; }
 .profile-department { font-size: 12px; line-height: 1.7; margin-top: 9px; }
 .profile-department a { color: var(--muted); }
-.profile-links { display: flex; flex-wrap: wrap; gap: 4px 19px; font-size: 12px; margin-top: 24px; }
+.profile-links { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; margin-top: 24px; }
 .profile-contact { border-top: 1px solid var(--line); padding-top: 17px; margin-top: 19px; font-size: 11px; font-style: normal; overflow-wrap: anywhere; }
-.profile-contact > span { display: block; margin-top: 11px; color: var(--muted); line-height: 1.8; }
+.profile-contact > span { display: block; margin-top: 11px; color: var(--muted); line-height: 1.8; text-wrap: balance; }
 .academic-content { min-width: 0; }
 .site-header { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--line); }
 .nav-shell { min-height: 55px; display: flex; align-items: center; justify-content: space-between; }
@@ -57,6 +57,7 @@ img { display: block; max-width: 100%; height: auto; }
 .section-index { position: absolute; left: -32px; top: 9px; color: var(--accent); font: 10px/1.5 var(--mono); letter-spacing: 0; }
 .biography-section { margin-top: 29px; }
 .biography-section > p, .research-section > p { font: 17px/1.7 var(--serif); }
+.biography-section > p + p { margin-top: 14px; }
 .biography-section > p a { text-decoration: underline; text-decoration-color: #bfcdd6; text-underline-offset: 3px; }
 .biography-section > p a:hover { text-decoration-color: var(--link); }
 .research-section, .section-grid, .academic-record > section, .resources, .contact-section { margin-top: 34px; }
@@ -119,6 +120,8 @@ img { display: block; max-width: 100%; height: auto; }
 .pub-link-btn { padding: 0; border: 0; background: transparent; font-size: 12px; color: var(--link); }
 .pub-link-btn:hover { text-decoration: underline; }
 .pub-thumbnail { margin-top: 10px; max-width: min(360px,100%); }
+.pub-show-all { display: block; margin: 2px 0 0 52px; padding: 0; border: 0; background: transparent; color: var(--link); font-size: 12px; }
+.pub-show-all:hover { text-decoration: underline; text-underline-offset: 3px; }
 .empty-state, .loading, .load-error { font-size: 13px; padding-block: 12px; }
 .empty-state button, .load-error button { border: 0; padding: 0; background: transparent; color: var(--link); text-decoration: underline; }
 #education, .academic-record > section, .resources, .contact-section { margin-top: 39px; padding-top: 26px; border-top: 1px solid var(--line); }
@@ -156,7 +159,7 @@ img { display: block; max-width: 100%; height: auto; }
   .profile-identity h1 { font-size: 32px; }
   .profile-field { font-size: 12px; }
   .profile-role { font-size: 11px; }
-  .profile-links { gap: 4px 12px; font-size: 11px; }
+  .profile-links { gap: 4px 8px; font-size: 11px; }
   .profile-contact { font-size: 10px; }
   .nav-links { gap: 15px; }
   .biography-section > p, .research-section > p { font-size: 16px; }
@@ -178,7 +181,8 @@ img { display: block; max-width: 100%; height: auto; }
   .site-header { margin-top: 19px; }
   body:not(.homepage) .site-header { margin-top: 0; }
   .homepage .nav-shell { min-height: 49px; align-items: center; padding-top: 0; }
-  .homepage .wordmark { display: inline; font-size: 17px; }
+  .homepage .wordmark { display: inline; font-size: 17px; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+  .homepage .site-header.show-wordmark .wordmark { opacity: 1; visibility: visible; }
   .menu-toggle { display: flex; width: 42px; height: 42px; flex-direction: column; justify-content: center; gap: 6px; padding: 10px; border: 0; background: transparent; }
   .menu-toggle span { display: block; height: 1px; width: 22px; background: var(--ink); }
   .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
@@ -213,6 +217,7 @@ img { display: block; max-width: 100%; height: auto; }
   .pub-filters { gap: 4px 12px; }
   .pub-year-header { font-size: 11px; }
   .pub-list-item { padding-left: 33px; }
+  .pub-show-all { margin-left: 33px; }
   .pub-citation { font-size: 9px; }
   .pub-title { font-size: 17px; }
   .pub-authors, .pub-meta { font-size: 11px; }
