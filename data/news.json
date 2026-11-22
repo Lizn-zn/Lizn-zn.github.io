@@ -45,11 +45,15 @@
   },
   {
     "date": "2026",
-    "content": "One paper (AlgoVeri, a benchmark for verified code generation) accepted at <b>ICML 2026</b>.",
+    "content": "Two papers (about verified code generation and geometry formalization) accepted at <b>ICML 2026</b>.",
     "links": [
       {
         "url": "https://arxiv.org/abs/2602.09464",
-        "text": "[Paper]"
+        "text": "[Paper 1]"
+      },
+      {
+        "url": "https://arxiv.org/abs/2607.19374",
+        "text": "[Paper 2]"
       }
     ]
   },
