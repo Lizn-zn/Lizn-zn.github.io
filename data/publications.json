@@ -87,6 +87,21 @@
     "category": "trustworthy-ml"
   },
   {
+    "title": "Euclean: Automated Geometry Problem Formalization with Unified Verification in Lean",
+    "authors": "Linbin Tang, Jingyan You, Zilin Kang, Hanzhang Liu, Sophia Zhang, <b>Zenan Li</b>, Chenrui Cao, Liangcheng Song, <br>Jiaao Wu, Xian Zhang, and Fan Yang",
+    "venue": "ICML 2026",
+    "year": "2026",
+    "highlight": "",
+    "thumbnail": "",
+    "tags": [
+      {
+        "text": "Paper",
+        "link": "https://arxiv.org/abs/2607.19374"
+      }
+    ],
+    "category": "theorem-proving"
+  },
+  {
     "title": "AlgoVeri: An Aligned Benchmark for Verified Code Generation on Classical Algorithms",
     "authors": "Haoyu Zhao, Ziran Yang, Jiawei Li, Deyuan He, <b>Zenan Li</b>, Chi Jin, Venugopal V. Veeravalli, Aarti Gupta, and Sanjeev Arora",
     "venue": "ICML 2026",
